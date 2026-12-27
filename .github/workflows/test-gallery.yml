@@ -1,0 +1,58 @@
+name: Test gallery and map on mobile
+on:
+  push:
+    branches: [main]
+    paths: ['cache-version.txt', '.github/workflows/test-gallery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8765 >/tmp/homes-server.log 2>&1 &
+          python - <<'PY'
+          import json, pathlib
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          cache=json.load(open('photo-cache.json'))
+          for h,e in cache.items():
+              for item in e.get('gallery',[e]):
+                  path=item if isinstance(item,str) else item['path']
+                  with Image.open(path) as img: img.verify()
+          with sync_playwright() as p:
+              b=p.chromium.launch()
+              pg=b.new_page(viewport={'width':390,'height':844},has_touch=True,is_mobile=True)
+              errs=[]
+              pg.on('pageerror',lambda e:errs.append(str(e)))
+              pg.goto('http://127.0.0.1:8765/')
+              pg.wait_for_selector('.map-origin')
+              assert pg.locator('.map-origin').count()==1
+              assert pg.locator('#map a[data-map-id]').count()==6
+              # Real cache, not stock or test images.
+              galleries=pg.locator('.photo:has(.gallery-next)')
+              assert galleries.count()>0,'No multi-photo listing successfully cached'
+              g=galleries.first
+              initial=g.locator('.gallery-count').inner_text()
+              assert initial.startswith('1 / ')
+              g.locator('.gallery-next').click()
+              assert g.locator('.gallery-count').inner_text().startswith('2 / ')
+              assert g.locator('img').evaluate('(img)=>new Promise((ok)=>{if(img.complete)return ok(img.naturalWidth>0);img.onload=()=>ok(true);img.onerror=()=>ok(false)})')
+              g.locator('.gallery-prev').click()
+              assert g.locator('.gallery-count').inner_text()==initial
+              g.evaluate("""el=>{el.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,touches:[new Touch({identifier:1,target:el,clientX:270,clientY:200})]}));el.dispatchEvent(new TouchEvent('touchend',{bubbles:true,changedTouches:[new Touch({identifier:1,target:el,clientX:90,clientY:206})]}))}""")
+              assert g.locator('.gallery-count').inner_text().startswith('2 / ')
+              pg.locator('[data-map-house]').first.click()
+              pg.wait_for_timeout(600)
+              assert pg.locator('.map-selected').count()==1
+              assert 'Чайкиной' in pg.locator('#mapHint').inner_text()
+              assert pg.evaluate('document.documentElement.scrollWidth===innerWidth')
+              assert not errs,errs
+              print('Passed mobile gallery, swipe, image load, map selection, origin and layout. Multi-photo cards:',galleries.count())
+              b.close()
+          PY
