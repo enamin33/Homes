@@ -84,6 +84,7 @@ def cache_house(h):
         return ident,dict(previous,gallery=gallery) if gallery else previous
     candidates=[]
     if h.get("photo"):candidates.append((h["photo"],h.get("mirror") or h.get("source")))
+    for url in h.get("photoGallery",[]):candidates.append((url,h.get("mirror") or h.get("source")))
     if ident=="poyma-151":candidates.append(("https://media.mirkvartir.me/custom/27/274ac6bd-fbc3-44c5-af42-3e68236b59ec.jpg",h["source"]))
     if ident=="rodniki-8":candidates.append(("https://afystatic.ru/files/vpbb/full/c/c3/c3a4dfe3d24d4ac3f0c905001715695100.webp",h.get("mirror")))
     def try_candidate(url,ref):
