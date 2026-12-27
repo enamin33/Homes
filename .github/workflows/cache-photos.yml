@@ -24,11 +24,15 @@ jobs:
         run: python3 -m pip install Pillow
       - name: Cache photos
         run: python3 cache_photos.py
+      - name: Ensure cached map covers current shortlist
+        run: python3 cache_map.py || echo 'Existing map retained; price pins remain available'
       - name: Save cache
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add photo-cache.json photos/
+          git add photo-cache.json
+          if [ -d photos ]; then git add -A photos/; fi
+          if [ -f map-data.json ]; then git add map-data.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Cache source listing photos"
             git pull --rebase origin main
