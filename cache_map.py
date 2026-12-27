@@ -2,7 +2,7 @@
 import json, pathlib, urllib.request, urllib.parse
 ROOT=pathlib.Path(__file__).resolve().parent
 houses=json.loads((ROOT/"houses.json").read_text())["houses"]
-points=[h["coords"] for h in houses if h.get("coords")]+[h["approxCoords"] for h in houses if h.get("approxCoords")]
+points=[[55.896060,37.466143]]+[h["coords"] for h in houses if h.get("coords")]+[h["approxCoords"] for h in houses if h.get("approxCoords")]
 south=min(p[0] for p in points)-.018;north=max(p[0] for p in points)+.018
 west=min(p[1] for p in points)-.025;east=max(p[1] for p in points)+.025
 assert north-south<.25 and east-west<.4,"Map area too large"
