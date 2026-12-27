@@ -29,7 +29,11 @@
       "source": "https://www.cian.ru/sale/suburban/337066474/",
       "mirror": "https://move.ru/objects/prodaetsya_3-komnatnaya_dom_dacha_ploschadyu_310_kvm_ploschadyu_467_sotok_moskovskaya_oblast_gorodskoy_okrug_himki_himki_9299496412/",
       "photo": "https://i17.move.ru/optimize/large/3944/9299496412/6b01c23835a6ec11.jpg",
-      "routeNote": "Замер 26.12, без гарантии на час пик."
+      "routeNote": "Замер 26.12, без гарантии на час пик.",
+      "coords": [
+        55.917637,
+        37.471569
+      ]
     },
     {
       "id": "sverdlova-41",
@@ -42,9 +46,9 @@
       "km": 4.6,
       "rating": 8,
       "added": "2026-12-26",
-      "checked": "2026-12-26",
-      "status": "check",
-      "statusLabel": "Перепроверить наличие",
+      "checked": "2026-12-27",
+      "status": "listed",
+      "statusLabel": "Карточка доступна",
       "note": "Двухэтажный дом с современным ремонтом, тремя спальнями и центральными коммуникациями, газовое отопление.",
       "pros": [
         "В пределах бюджета",
@@ -52,7 +56,7 @@
         "13 мин на машине"
       ],
       "cons": [
-        "Прямая карточка проверена 26.12; актуальность уточнить"
+        "Актуальность продажи уточнить у продавца"
       ],
       "coords": [
         55.923594,
@@ -60,7 +64,8 @@
       ],
       "address": "Химки, квартал Старбеево, улица Свердлова, 41",
       "source": "https://move.ru/objects/prodaetsya_3-komnatnaya_dom_dacha_ploschadyu_182_kvm_ploschadyu_63_sotok_moskovskaya_oblast_gorodskoy_okrug_himki_himki_9294538787/",
-      "routeNote": "Замер 26.12, 16:35."
+      "routeNote": "Замер 26.12, 16:35.",
+      "photo": "https://i17.move.ru/optimize/large/3944/9294538787/9294538787_ff257ccf66b4138b33892083a43ecb2c.jpg"
     },
     {
       "id": "rodniki-8",
@@ -181,7 +186,11 @@
       ],
       "address": "Химки, КП Серебряные Родники, 40",
       "source": "https://move.ru/objects/prodaetsya_4-komnatnaya_dom_dacha_ploschadyu_240_kvm_ploschadyu_4_sotok_moskovskaya_oblast_gorodskoy_okrug_himki_himki_9299747069/",
-      "routeNote": "Предыдущая ориентировочная оценка."
+      "routeNote": "Предыдущая ориентировочная оценка.",
+      "coords": [
+        55.926454,
+        37.434666
+      ]
     },
     {
       "id": "poyma-115",
@@ -209,7 +218,11 @@
       ],
       "address": "Химки, СНТ Пойма, 115",
       "source": "https://move.ru/objects/prodaetsya_5-komnatnaya_dom_dacha_ploschadyu_1145_kvm_ploschadyu_11_sotok_moskovskaya_oblast_gorodskoy_okrug_himki_himki_9298343382/",
-      "routeNote": "Предыдущий замер."
+      "routeNote": "Предыдущий замер.",
+      "coords": [
+        55.955433,
+        37.402282
+      ]
     }
   ]
 }
