@@ -1,26 +1,114 @@
 {
   "chaykina-3b": {
     "path": "photos/chaykina-3b.jpg",
-    "source": "https://i17.move.ru/optimize/large/3944/9299496412/6b01c23835a6ec11.jpg"
+    "source": "https://i17.move.ru/optimize/large/3944/9299496412/6b01c23835a6ec11.jpg",
+    "gallery": [
+      {
+        "path": "photos/chaykina-3b.jpg",
+        "source": "https://i17.move.ru/optimize/large/3944/9299496412/6b01c23835a6ec11.jpg"
+      }
+    ]
   },
   "sverdlova-41": {
     "path": "photos/sverdlova-41.jpg",
-    "source": "https://i17.move.ru/optimize/large/3944/9294538787/9294538787_ff257ccf66b4138b33892083a43ecb2c.jpg"
+    "source": "https://i17.move.ru/optimize/large/3944/9294538787/9294538787_ff257ccf66b4138b33892083a43ecb2c.jpg",
+    "gallery": [
+      {
+        "path": "photos/sverdlova-41.jpg",
+        "source": "https://i17.move.ru/optimize/large/3944/9294538787/9294538787_ff257ccf66b4138b33892083a43ecb2c.jpg"
+      }
+    ]
   },
   "poyma-151": {
     "path": "photos/poyma-151.jpg",
-    "source": "https://media.mirkvartir.me/custom/f9/f96c2dca-972b-44ec-b982-7612fe126ad0.jpg"
+    "source": "https://media.mirkvartir.me/custom/f9/f96c2dca-972b-44ec-b982-7612fe126ad0.jpg",
+    "gallery": [
+      {
+        "path": "photos/poyma-151.jpg",
+        "source": "https://media.mirkvartir.me/custom/f9/f96c2dca-972b-44ec-b982-7612fe126ad0.jpg"
+      },
+      {
+        "path": "photos/poyma-151-ae7fd1a965a1.jpg",
+        "source": "https://media.mirkvartir.me/custom/27/274ac6bd-fbc3-44c5-af42-3e68236b59ec.jpg"
+      }
+    ]
   },
   "rodniki-40": {
     "path": "photos/rodniki-40.jpg",
-    "source": "https://static-i15.move.ru/optimize/large/3944/9299747069/fa963520ddf527c9.jpg"
+    "source": "https://static-i15.move.ru/optimize/large/3944/9299747069/fa963520ddf527c9.jpg",
+    "gallery": [
+      {
+        "path": "photos/rodniki-40.jpg",
+        "source": "https://static-i15.move.ru/optimize/large/3944/9299747069/fa963520ddf527c9.jpg"
+      },
+      {
+        "path": "photos/rodniki-40-44cf2e86ad2a.jpg",
+        "source": "https://i17.move.ru/optimize/large/3944/9299747069/9299747069_3f937fd06081baeb12ca5f738e5cea80.jpg"
+      },
+      {
+        "path": "photos/rodniki-40-0c17ff53d7bc.jpg",
+        "source": "https://i17.move.ru/optimize/large/3944/9299747069/9299747069_58082c8628a90c69a98594b12ff2e978.jpg"
+      },
+      {
+        "path": "photos/rodniki-40-8b38f043a0fd.jpg",
+        "source": "https://i17.move.ru/optimize/large/3944/9299747069/9299747069_8e9a0ab3ae2f360243c970b5701900ed.jpg"
+      },
+      {
+        "path": "photos/rodniki-40-78b951b000de.jpg",
+        "source": "https://static-i15.move.ru/optimize/large/3944/9299747069/9299747069_983082e3c7624ce91089048475a421e8.jpg"
+      },
+      {
+        "path": "photos/rodniki-40-f13ac812e54a.jpg",
+        "source": "https://i17.move.ru/optimize/large/3944/9299747069/9299747069_ad931da4e1a8d24745c6cdb9be90c97d.jpg"
+      },
+      {
+        "path": "photos/rodniki-40-c35125eefd89.jpg",
+        "source": "https://static-i15.move.ru/optimize/large/3944/9299747069/9299747069_fed7cf97be8bdbdad24dfe880ef1ff79.jpg"
+      }
+    ]
   },
   "poyma-115": {
     "path": "photos/poyma-115.jpg",
-    "source": "https://i16.move.ru/optimize/large/3944/9298343382/aac83df25b3fdf87.jpg"
+    "source": "https://i16.move.ru/optimize/large/3944/9298343382/aac83df25b3fdf87.jpg",
+    "gallery": [
+      {
+        "path": "photos/poyma-115.jpg",
+        "source": "https://i16.move.ru/optimize/large/3944/9298343382/aac83df25b3fdf87.jpg"
+      },
+      {
+        "path": "photos/poyma-115-15718724a088.jpg",
+        "source": "https://i17.move.ru/optimize/large/3944/9298343382/9298343382_24bee09650da5fd5109878ec86e4dac2.jpg"
+      },
+      {
+        "path": "photos/poyma-115-f76c8b226f55.jpg",
+        "source": "https://static-i15.move.ru/optimize/large/3944/9298343382/9298343382_98fa06d079ea52ec88c6f2fafa1f2b59.jpg"
+      },
+      {
+        "path": "photos/poyma-115-aed0de72e366.jpg",
+        "source": "https://i16.move.ru/optimize/large/3944/9298343382/9298343382_c98460feb71570a840404782681e1cc7.jpg"
+      },
+      {
+        "path": "photos/poyma-115-0292ffb12d78.jpg",
+        "source": "https://static-i15.move.ru/optimize/large/3944/9298343382/9298343382_d17f7f96e475a364a8553815567625bc.jpg"
+      },
+      {
+        "path": "photos/poyma-115-81c8aaf6a90f.jpg",
+        "source": "https://i17.move.ru/optimize/large/3944/9298343382/9298343382_f18e89b81a6088e37417d435a1eb949a.jpg"
+      },
+      {
+        "path": "photos/poyma-115-a87586075620.jpg",
+        "source": "https://i16.move.ru/optimize/large/3944/9298343382/9298343382_ffe493935e444b3c0eb5912b1f58bbfd.jpg"
+      }
+    ]
   },
   "rodniki-8": {
     "path": "photos/rodniki-8.jpg",
-    "source": "https://static-i15.move.ru/optimize/large/3944/9292007231/b8383e448d7abf0c.jpg"
+    "source": "https://static-i15.move.ru/optimize/large/3944/9292007231/b8383e448d7abf0c.jpg",
+    "gallery": [
+      {
+        "path": "photos/rodniki-8.jpg",
+        "source": "https://static-i15.move.ru/optimize/large/3944/9292007231/b8383e448d7abf0c.jpg"
+      }
+    ]
   }
 }
