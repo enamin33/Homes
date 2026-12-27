@@ -1,0 +1,32 @@
+name: Cache local map
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cache_map.py'
+      - '.github/workflows/cache-map.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: homes-map-cache
+  cancel-in-progress: false
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 cache_map.py
+      - name: Save map
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add map-data.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Cache local vector map (OSM ODbL)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
