@@ -6,6 +6,11 @@ points=[h["coords"] for h in houses if h.get("coords")]+[h["approxCoords"] for h
 south=min(p[0] for p in points)-.018;north=max(p[0] for p in points)+.018
 west=min(p[1] for p in points)-.025;east=max(p[1] for p in points)+.025
 assert north-south<.25 and east-west<.4,"Map area too large"
+existing=ROOT/"map-data.json"
+if existing.exists():
+    prev=json.loads(existing.read_text(encoding="utf-8"));s,w,n,e=prev['bbox']
+    if all(s+.008<=point[0]<=n-.008 and w+.012<=point[1]<=e-.012 for point in points):
+        print('Cached map already covers shortlist');raise SystemExit(0)
 bbox=",".join(map(str,(south,west,north,east)))
 query=f'''[out:json][timeout:40];(
 way["highway"~"^(motorway|trunk|primary|secondary|tertiary|residential|unclassified)$"]({bbox});
