@@ -184,9 +184,13 @@
     ]
   },
   "starbeevo-pool-9299904806": {
-    "path": "photos/starbeevo-pool-9299904806.jpg",
-    "source": "https://i17.move.ru/optimize/large/3944/9299904806/40021cc7698a663a.jpg",
+    "path": "photos/starbeevo-pool-9299904806-ccbfeb52c3f4.jpg",
+    "source": "https://i16.move.ru/optimize/large/3944/9299904806/9299904806_94e2064fb40b5eba1e0b0d91885cde86.jpg",
     "gallery": [
+      {
+        "path": "photos/starbeevo-pool-9299904806-ccbfeb52c3f4.jpg",
+        "source": "https://i16.move.ru/optimize/large/3944/9299904806/9299904806_94e2064fb40b5eba1e0b0d91885cde86.jpg"
+      },
       {
         "path": "photos/starbeevo-pool-9299904806.jpg",
         "source": "https://i17.move.ru/optimize/large/3944/9299904806/40021cc7698a663a.jpg"
@@ -210,10 +214,6 @@
       {
         "path": "photos/starbeevo-pool-9299904806-a0aec302287b.jpg",
         "source": "https://i17.move.ru/optimize/large/3944/9299904806/9299904806_8f1a80fafc2b03856ec7f0a998999779.jpg"
-      },
-      {
-        "path": "photos/starbeevo-pool-9299904806-ccbfeb52c3f4.jpg",
-        "source": "https://i16.move.ru/optimize/large/3944/9299904806/9299904806_94e2064fb40b5eba1e0b0d91885cde86.jpg"
       }
     ]
   }
