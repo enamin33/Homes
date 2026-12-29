@@ -33,7 +33,9 @@ jobs:
               pg.goto('http://127.0.0.1:8765/')
               pg.wait_for_selector('.map-origin')
               assert pg.locator('.map-origin').count()==1
-              assert pg.locator('#map a[data-map-id]').count()==6
+              expected_pins={h['id'] for h in json.load(open('houses.json'))['houses'] if h.get('status')!='archive' and (h.get('coords') or h.get('approxCoords'))}
+              actual_pins=set(pg.locator('#map a[data-map-id]').evaluate_all("els=>els.map(e=>e.dataset.mapId)"))
+              assert actual_pins==expected_pins,(actual_pins,expected_pins)
               # Real cache, not stock or test images.
               galleries=pg.locator('.photo:has(.gallery-next)')
               assert galleries.count()>0,'No multi-photo listing successfully cached'
