@@ -49,10 +49,15 @@ jobs:
               assert g.locator('.gallery-count').inner_text()==initial
               g.evaluate("""el=>{el.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,touches:[new Touch({identifier:1,target:el,clientX:270,clientY:200})]}));el.dispatchEvent(new TouchEvent('touchend',{bubbles:true,changedTouches:[new Touch({identifier:1,target:el,clientX:90,clientY:206})]}))}""")
               assert g.locator('.gallery-count').inner_text().startswith('2 / ')
-              pg.locator('[data-map-house]').first.click()
+              # Never assume a favorite address remains active after a listing is archived.
+              houses={h['id']: h for h in json.load(open('houses.json'))['houses']}
+              assert expected_pins, 'No active mapped house to test'
+              first_id=next(i for i in pg.locator('[data-map-house]').evaluate_all("els=>els.map(e=>e.dataset.mapHouse)") if i in expected_pins)
+              pg.locator(f'[data-map-house="{first_id}"]').click()
               pg.wait_for_timeout(600)
               assert pg.locator('.map-selected').count()==1
-              assert 'Чайкиной' in pg.locator('#mapHint').inner_text()
+              assert pg.locator('.map-selected').get_attribute('data-map-id')==first_id
+              assert pg.locator('#mapHint').inner_text()=='Выбран: '+houses[first_id]['title']
               assert pg.evaluate('document.documentElement.scrollWidth===innerWidth')
               assert not errs,errs
               print('Passed mobile gallery, swipe, image load, map selection, origin and layout. Multi-photo cards:',galleries.count())
